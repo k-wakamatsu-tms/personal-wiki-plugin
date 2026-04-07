@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Write(wiki/**)",
+      "Write(.processed)",
+      "Edit(wiki/**)",
+      "Write(CLAUDE.md)"
+    ]
+  }
+}

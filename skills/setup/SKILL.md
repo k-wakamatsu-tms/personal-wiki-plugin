@@ -13,22 +13,46 @@ description: Initialize personal wiki structure in the current project. Use when
    - wiki/concepts/
 
 2. 以下の初期ファイルを作成する（存在しない場合のみ）:
-   - wiki/index.md（全ページカタログ、Sources/Entities/Concepts/Analysesセクションを含む）
+   - wiki/index.md（全ページカタログ、Sources/Entities/Concepts セクションを含む）
    - wiki/log.md（append-onlyログ、initエントリを含む）
    - wiki/overview.md（wiki全体サマリー、統計情報を含む）
 
-3. CLAUDE.mdが存在しない場合は以下の内容で作成する（既存の場合は上書きしない）:
-   - ディレクトリルール（raw/は読み取り専用）
-   - Ingestワークフロー（7ステップ）
-   - Queryワークフロー
-   - Lintワークフロー
-   - サマリーページフォーマット（wiki/sources/用）
-   - ページのYAMLフロントマター規約（tags, sources, updated）
+3. CLAUDE.md が存在しない場合は以下の内容で作成する（既存の場合は上書きしない）:
 
-4. .gitignoreに `.processed` を追加する（存在しない場合は作成）
+```markdown
+# Personal Wiki Schema
+
+このファイルはwikiのディレクトリルールとページスキーマを定義します。
+ワークフロー（Ingest/Query/Lint等）はプラグインのスキルに定義されています。
+
+## ディレクトリルール
+
+- `raw/` — 読み取り専用の入力ソース。書き込み禁止。
+- `wiki/sources/` — 元記事のサマリーページ。
+- `wiki/entities/` — 人・組織・ツール等のエンティティページ。
+- `wiki/concepts/` — 概念・技術・手法のコンセプトページ。
+- `wiki/index.md` — 全ページのカタログ。
+- `wiki/log.md` — 操作ログ（append-only）。
+- `wiki/overview.md` — wiki全体の統計サマリー。
+
+## ページスキーマ
+
+全wikiページは以下のYAMLフロントマターを持つこと:
+
+- `tags` — ページの分類タグ（配列）
+- `sources` — 情報元のファイルパスまたはURL（配列）
+- `updated` — 最終更新日（YYYY-MM-DD）
+
+## リンク規約
+
+ページ間の参照には `[[ページ名]]` 形式のWikiリンクを使用する。
+```
+
+4. .gitignore に `.processed` を追加する（存在しない場合は作成）
 
 5. セットアップ完了を報告し、次のステップを案内する:
    - raw/articles/ にWebクリップを保存する
    - raw/notes/ にメモを置く
-   - /personal-wiki:ingest <ファイルパス> で手動Ingest
+   - `/personal-wiki:ingest <ファイルパス>` で手動Ingest
    - raw/ にファイルを置くと自動でIngest通知が届く（FileChangedフック）
+   - `/personal-wiki:obsidian-setup` でObsidian連携を設定できる

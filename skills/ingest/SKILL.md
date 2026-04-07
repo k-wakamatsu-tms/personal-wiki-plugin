@@ -11,8 +11,7 @@ $ARGUMENTS
 
 ## 前提確認
 
-- CLAUDE.md が存在しない場合は「先に /personal-wiki:setup を実行してください」と案内して終了する。
-- wiki/index.md が存在しない場合も同様。
+- wiki/index.md が存在しない場合は「先に /personal-wiki:setup を実行してください」と案内して終了する。
 
 ## Ingestワークフロー
 

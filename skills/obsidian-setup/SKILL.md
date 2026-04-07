@@ -1,9 +1,11 @@
 ---
 name: obsidian-setup
-description: Install Obsidian and configure this project folder as a vault. Windows only.
+description: Install Obsidian and configure this project folder as a vault. Use when user wants to browse wiki in Obsidian, set up Web Clipper integration, or open the project as a vault. Windows only.
 ---
 
 このプロジェクトフォルダをObsidian Vaultとしてセットアップします（Windows前提）。
+
+- Windows 以外の環境で呼び出された場合は、その旨を伝えて終了する。
 
 ## 手順
 

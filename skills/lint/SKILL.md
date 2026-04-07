@@ -1,6 +1,6 @@
 ---
 name: lint
-description: Health-check the wiki for contradictions, orphan pages, stale content, and missing cross-references.
+description: Health-check the wiki for contradictions, orphan pages, stale content, and missing cross-references. Use when user asks to check wiki health, verify consistency, find broken links, or audit wiki quality.
 ---
 
 wikiの健全性をチェックし、問題をレポートします。

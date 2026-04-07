@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Initialize personal wiki structure in the current project. Use when setting up a new wiki or when wiki directories are missing.
+description: Initialize personal wiki structure in the current project. Use when setting up a new wiki, when wiki directories are missing, or when CLAUDE.md for the wiki schema needs to be generated.
 ---
 
 以下の手順でpersonal wikiをセットアップしてください:

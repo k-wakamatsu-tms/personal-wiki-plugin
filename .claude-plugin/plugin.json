@@ -3,9 +3,10 @@
   "description": "LLM-maintained personal knowledge base. Ingest articles and notes, query your wiki, keep it healthy.",
   "version": "1.0.0",
   "author": {
-    "name": "k-wakamatsu"
+    "name": "k-wakamatsu-tms"
   },
-  "homepage": "https://github.com/k-wakamatsu/personal-wiki-plugin",
-  "repository": "https://github.com/k-wakamatsu/personal-wiki-plugin",
-  "license": "MIT"
+  "homepage": "https://github.com/k-wakamatsu-tms/personal-wiki-plugin",
+  "repository": "https://github.com/k-wakamatsu-tms/personal-wiki-plugin",
+  "license": "MIT",
+  "keywords": ["wiki", "knowledge-base", "notes", "mcp", "obsidian"]
 }

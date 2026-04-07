@@ -20,14 +20,14 @@ skills/                     — スキル定義（各 SKILL.md がスキルの�
   query/SKILL.md            — wikiに質問する
   lint/SKILL.md             — wiki健全性チェック
   scan/SKILL.md             — raw/ の未処理ファイルを一括Ingest
-scripts/watch.ps1           — FileChangedフック非対応環境用のポーリング監視
+  obsidian-setup/SKILL.md   — Obsidianインストール・Vault設定
 ```
 
 ## Key Design Decisions
 
 - **スキルはCLAUDE.mdに委譲する**: ingest/query/lintスキルは、デプロイ先プロジェクトの `CLAUDE.md` に定義されたワークフローに従う。このリポジトリのCLAUDE.mdではなく、setupスキルが生成するCLAUDE.mdのこと。
 - **settings.json の権限**: `wiki/**` と `CLAUDE.md` への書き込みのみ許可。`raw/` への書き込みは意図的に含まれていない（raw/は読み取り専用の入力ソース）。
-- **`.processed` ファイル**: watch.ps1とscanスキルが処理済みファイルを追跡するためのフラットリスト。
+- **`.processed` ファイル**: scanスキルが処理済みファイルを追跡するためのフラットリスト。
 
 ## Development
 

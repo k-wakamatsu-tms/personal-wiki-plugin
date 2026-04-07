@@ -56,14 +56,23 @@ claude --plugin-dir ./personal-wiki-plugin
 /personal-wiki:ingest raw/articles/article.md
 ```
 
-## ファイル監視（FileChangedフック）
+## ファイル監視
 
-`raw/` 以下の `.md` ファイルが追加・変更されると、Claude Code が自動でIngestを提案します。Obsidian Web Clipperなど外部ツールによる書き込みも検知されます。
+`raw/` 以下の `.md` ファイルが追加・変更されると、FileChangedフックにより Claude Code が自動でIngestを提案します。
 
-FileChangedフックが動作しない環境では `scripts/watch.ps1` をフォールバックとして使用できます:
+**フォールバック（FileChangedフックが動作しない環境）:**
+
+`/personal-wiki:scan` で未処理ファイルを一括Ingestできます。定期実行したい場合はWindowsタスクスケジューラに登録できます:
 
 ```powershell
-.\scripts\watch.ps1 -ProjectRoot C:\path\to\your\wiki
+# 10分ごとにscanを実行（パスは環境に合わせて変更）
+schtasks /create /tn "PersonalWikiScan" /sc minute /mo 10 /tr "cmd /c cd /d C:\path\to\your\wiki && claude -p /personal-wiki:scan"
+
+# 登録の確認
+schtasks /query /tn "PersonalWikiScan"
+
+# 不要になったら削除
+schtasks /delete /tn "PersonalWikiScan" /f
 ```
 
 ## ライセンス

@@ -75,6 +75,10 @@ schtasks /query /tn "PersonalWikiScan"
 schtasks /delete /tn "PersonalWikiScan" /f
 ```
 
+## インスピレーション
+
+このプラグインは [Andrej Karpathy の LLM-maintained personal wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) にインスパイアされています。
+
 ## ライセンス
 
 MIT

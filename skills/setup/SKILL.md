@@ -8,6 +8,8 @@ description: Initialize personal wiki structure in the current project. Use when
 1. 以下のディレクトリを作成する（存在しない場合のみ）:
    - raw/articles/
    - raw/notes/
+   - raw/meetings/
+   - raw/documents/
    - wiki/sources/
    - wiki/entities/
    - wiki/concepts/
@@ -57,6 +59,8 @@ description: Initialize personal wiki structure in the current project. Use when
 6. セットアップ完了を報告し、次のステップを案内する:
    - raw/articles/ にWebクリップを保存する
    - raw/notes/ にメモを置く
+   - raw/meetings/ に会議トランスクリプト（.vtt, .txt, .docx）を置く
+   - raw/documents/ にPDF等のドキュメントを置く
    - `/personal-wiki:ingest <ファイルパス>` で手動Ingest
    - raw/ にファイルを置くと自動でIngest通知が届く（FileChangedフック）
    - `/personal-wiki:obsidian-setup` でObsidian連携を設定できる

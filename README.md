@@ -37,6 +37,8 @@ claude --plugin-dir ./personal-wiki-plugin
 | `/personal-wiki:ingest raw/notes/foo.md` | ファイルを手動でwikiに取り込む |
 | `/personal-wiki:query 機械学習について` | wikiに質問する |
 | `/personal-wiki:lint` | wikiの健全性チェック |
+| `/personal-wiki:scan` | raw/の未処理ファイルを一括Ingest |
+| `/personal-wiki:obsidian-setup` | Obsidianインストール・Vault設定（Windows） |
 
 ## ワークフロー
 

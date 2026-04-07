@@ -68,8 +68,22 @@ claude --plugin-dir ./personal-wiki-plugin
 これにより以下が作成されます:
 - `raw/articles/` — Webクリップ保存先
 - `raw/notes/` — メモ保存先
+- `raw/meetings/` — 会議トランスクリプト保存先
+- `raw/documents/` — PDF等ドキュメント保存先
 - `wiki/` — LLMが管理するwikiページ群
 - `CLAUDE.md` — wikiスキーマ（操作ルール定義）
+
+## 対応フォーマット
+
+| 形式 | 拡張子 | 配置先 |
+|------|--------|-------|
+| Webクリップ | `.md` | `raw/articles/` |
+| メモ | `.md` | `raw/notes/` |
+| 会議トランスクリプト | `.vtt`, `.txt`, `.docx` | `raw/meetings/` |
+| PDFドキュメント | `.pdf` | `raw/documents/` |
+| Wordドキュメント | `.docx` | `raw/documents/` |
+
+`raw/meetings/` 内のファイルは会議トランスクリプトとして扱われ、決定事項・アクションアイテムが自動抽出されます。
 
 ## スキル一覧
 
@@ -87,6 +101,8 @@ claude --plugin-dir ./personal-wiki-plugin
 **基本的な使い方（FileChangedフック自動通知）:**
 
 1. `raw/articles/` にWebクリップ（Obsidian Web Clipperなど）を保存する
+   `raw/meetings/` に会議トランスクリプトを置く
+   `raw/documents/` にPDF等を置く
    → Claude Code が自動で「Ingestしますか？」と通知
 2. 承認するとwikiに取り込まれる
 3. `/personal-wiki:query <質問>` でwikiに聞く

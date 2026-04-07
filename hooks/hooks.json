@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "FileChanged": [
+      {
+        "matcher": "raw/**/*.md",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "raw/に新しいMarkdownファイルが追加または変更されました: $ARGUMENTS\n/personal-wiki:ingest $ARGUMENTS を実行してwikiに取り込みますか？"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "personal-wiki",
+  "description": "LLM-maintained personal knowledge base. Ingest articles and notes, query your wiki, keep it healthy.",
+  "version": "1.0.0",
+  "author": {
+    "name": "k-wakamatsu"
+  },
+  "homepage": "https://github.com/k-wakamatsu/personal-wiki-plugin",
+  "repository": "https://github.com/k-wakamatsu/personal-wiki-plugin",
+  "license": "MIT"
+}

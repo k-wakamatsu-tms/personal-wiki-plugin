@@ -6,13 +6,55 @@ Claude Code プラグイン — LLMが維持するパーソナルナレッジベ
 
 ## インストール
 
-```bash
-# ローカルでテスト
-claude --plugin-dir ./personal-wiki-plugin
+### 方法1: マーケットプレイス経由（推奨）
 
-# GitHubからクローンして使う
-git clone https://github.com/k-wakamatsu/personal-wiki-plugin
+Claude Code のセッション内で以下を実行します:
+
+```bash
+# このリポジトリをマーケットプレイスとして追加
+/plugin marketplace add k-wakamatsu-tms/personal-wiki-plugin
+
+# プラグインをインストール
+/plugin install personal-wiki@k-wakamatsu-tms-personal-wiki-plugin
+```
+
+インストールスコープを指定することもできます:
+
+| スコープ | 説明 |
+|---------|------|
+| User（デフォルト） | 全プロジェクトで利用可能 |
+| Project | リポジトリレベル（チーム共有） |
+| Local | ローカルのみ |
+
+```bash
+# 例: プロジェクトスコープでインストール
+/plugin install personal-wiki@k-wakamatsu-tms-personal-wiki-plugin --scope project
+```
+
+### 方法2: ローカルディレクトリから読み込み
+
+```bash
+# GitHubからクローン
+git clone https://github.com/k-wakamatsu-tms/personal-wiki-plugin.git
+
+# プラグインを指定して起動
 claude --plugin-dir ./personal-wiki-plugin
+```
+
+### プラグインの管理
+
+```bash
+# インストール済みプラグイン一覧
+/plugin
+
+# 無効化
+/plugin disable personal-wiki@k-wakamatsu-tms-personal-wiki-plugin
+
+# アンインストール
+/plugin uninstall personal-wiki@k-wakamatsu-tms-personal-wiki-plugin
+
+# プラグイン変更をセッション中に反映
+/reload-plugins
 ```
 
 ## セットアップ

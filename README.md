@@ -40,14 +40,24 @@ claude --plugin-dir ./personal-wiki-plugin
 
 ## ワークフロー
 
+**基本的な使い方（FileChangedフック自動通知）:**
+
 1. `raw/articles/` にWebクリップ（Obsidian Web Clipperなど）を保存する
-2. `/personal-wiki:ingest raw/articles/article.md` で取り込む
+   → Claude Code が自動で「Ingestしますか？」と通知
+2. 承認するとwikiに取り込まれる
 3. `/personal-wiki:query <質問>` でwikiに聞く
 4. 定期的に `/personal-wiki:lint` で健全性を確認する
 
+**手動でIngestする場合:**
+
+```
+/personal-wiki:ingest raw/articles/article.md
+```
+
 ## ファイル監視（FileChangedフック）
 
-`raw/` にファイルを置くと自動でIngest通知が届きます。
+`raw/` 以下の `.md` ファイルが追加・変更されると、Claude Code が自動でIngestを提案します。Obsidian Web Clipperなど外部ツールによる書き込みも検知されます。
+
 FileChangedフックが動作しない環境では `scripts/watch.ps1` をフォールバックとして使用できます:
 
 ```powershell

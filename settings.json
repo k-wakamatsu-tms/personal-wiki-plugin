@@ -4,7 +4,8 @@
       "Write(wiki/**)",
       "Write(.processed)",
       "Edit(wiki/**)",
-      "Write(CLAUDE.md)"
+      "Write(CLAUDE.md)",
+      "Edit(CLAUDE.md)"
     ]
   }
 }

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "personal-wiki": {
+      "command": "npx",
+      "args": ["personal-wiki-mcp", "--wiki", "{{WIKI_PATH}}"]
+    }
+  }
+}

@@ -50,9 +50,14 @@ description: Initialize personal wiki structure in the current project. Use when
 
 4. .gitignore に `.processed` を追加する（存在しない場合は作成）
 
-5. セットアップ完了を報告し、次のステップを案内する:
+5. mcp.json の wiki パスを設定する:
+   - mcp.json 内の `{{WIKI_PATH}}` をカレントプロジェクトの `wiki/` ディレクトリの絶対パスに置換する
+   - 例: `C:\Users\user\project\wiki` や `/home/user/project/wiki`
+
+6. セットアップ完了を報告し、次のステップを案内する:
    - raw/articles/ にWebクリップを保存する
    - raw/notes/ にメモを置く
    - `/personal-wiki:ingest <ファイルパス>` で手動Ingest
    - raw/ にファイルを置くと自動でIngest通知が届く（FileChangedフック）
    - `/personal-wiki:obsidian-setup` でObsidian連携を設定できる
+   - MCP サーバーが設定済みであること（外部エージェントから wiki を参照可能）

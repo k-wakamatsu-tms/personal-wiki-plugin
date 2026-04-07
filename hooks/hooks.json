@@ -21,11 +21,20 @@
         ]
       },
       {
-        "matcher": "raw/**/*.{txt,html,htm,pdf,docx,doc}",
+        "matcher": "raw/**/*.{txt,vtt,pdf,docx}",
         "hooks": [
           {
             "type": "prompt",
-            "prompt": "raw/ にMarkdown以外のファイルが検出されました: $ARGUMENTS\nwikiのIngestは .md ファイルのみ対応しています。Markdown形式に変換してから raw/ に配置してください。"
+            "prompt": "raw/に新しいファイルが追加または変更されました: $ARGUMENTS\n/personal-wiki:ingest $ARGUMENTS を実行してwikiに取り込みますか？"
+          }
+        ]
+      },
+      {
+        "matcher": "raw/**/*.{html,htm,doc}",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "raw/ に未対応形式のファイルが検出されました: $ARGUMENTS\n対応形式は .md, .txt, .vtt, .pdf, .docx です。対応形式に変換してから raw/ に配置してください。"
           }
         ]
       },
